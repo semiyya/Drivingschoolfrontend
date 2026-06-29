@@ -13,7 +13,9 @@ import {
     Menu,
     X,
     LogOut,
+    Home,
 } from "lucide-react";
+import NotificationBell from "./NotificationBell";
 
 const navItems = [
     { title: "Dashboard", icon: <LayoutDashboard size={20} />, link: "/admin/dashboard", exact: true },
@@ -180,6 +182,16 @@ export default function AdminLayout() {
                     </div>
 
                     <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-3">
+                            <button
+                                onClick={() => navigate("/")}
+                                className="p-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all"
+                                aria-label="Go to Home"
+                            >
+                                <Home size={20} />
+                            </button>
+                            <NotificationBell />
+                        </div>
                         <div className="flex flex-col text-right">
                             <span className="text-xs font-black text-white">Master Admin</span>
                             <span className="text-[9px] font-bold text-indigo-400 uppercase tracking-[0.2em]">
