@@ -2,13 +2,20 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/istockphoto-1362611687-612x612.jpg";
-import NotificationBell from "./NotificationBell";
 import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const isLoggedIn = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+  const dashboardPath = role === "student"
+    ? "/student/dashboard"
+    : role === "instructor"
+      ? "/instructor/dashboard"
+      : role === "admin"
+        ? "/admin/dashboard"
+        : "/login";
 
   const handleLogout = () => {
     if (window.confirm("Are you sure you want to logout?")) {
@@ -88,8 +95,11 @@ export default function Navbar() {
 
           {isLoggedIn ? (
             <>
-              <li>
-                <NotificationBell />
+              <li
+                onClick={() => navigate(dashboardPath)}
+                className="border border-yellow-400 px-5 py-1 rounded-full hover:bg-yellow-400 hover:text-black transition cursor-pointer"
+              >
+                Dashboard
               </li>
               <li
                 onClick={handleLogout}
@@ -160,8 +170,14 @@ export default function Navbar() {
 
               {isLoggedIn ? (
                 <>
-                  <li className="py-2">
-                    <NotificationBell />
+                  <li
+                    onClick={() => {
+                      setIsOpen(false);
+                      navigate(dashboardPath);
+                    }}
+                    className="border border-yellow-400 px-8 py-2 rounded-full hover:bg-yellow-400 hover:text-black transition cursor-pointer mt-2"
+                  >
+                    Dashboard
                   </li>
                   <li
                     onClick={() => {

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import { motion } from "framer-motion";
 import {
@@ -9,10 +9,12 @@ import {
   ClipboardList,
   CheckCircle,
   BookOpen,
-  LayoutDashboard
+  LayoutDashboard,
+  Home
 } from "lucide-react";
 
 export default function InstructorDashboard() {
+  const navigate = useNavigate();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
